@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 
 $now = time();
-$birthday = strtotime('2006-08-24');
+$birthday = strtotime('2006-04-28');
 $dateArray = getdate();
 $hour = $dateArray['hours'];
 
