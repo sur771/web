@@ -175,7 +175,7 @@
                 <a href="lab3/date.php" class="btn"><span class="btn-number">2</span>date</a>
                 <a href="lab3/functions.php" class="btn"><span class="btn-number">3</span>functions</a>
                 <a href="lab3/string.php" class="btn"><span class="btn-number">4</span>string</a>  
-                <a href="lab3/site/index.php" class="btn"><span class="btn-number">4Макет сайта</a>              
+                <a href="lab3/site/index.php" class="btn"><span class="btn-number">4</span>макет сайта</a>              
             </div>
         </div>
         <div class="lab-section">
@@ -192,7 +192,7 @@
                 <a href="lab5/file.php" class="btn"><span class="btn-number">1</span>Гостевая книга</a>
                 <a href="lab5/upload.php" class="btn"><span class="btn-number">2</span>Загрузка файлов</a>
                 <a href="lab5/upload/" class="btn"><span class="btn-number">3</span>Галерея</a>
-                <a href="lab5/site/index.php" class="btn"><span class="btn-number">4Сайт с формой обратной связи</a>
+                <a href="lab5/site/index.php" class="btn"><span class="btn-number">4</span>сайт с формой обратной связи</a>
                 
             </div>
         </div>
