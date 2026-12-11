@@ -1,6 +1,6 @@
 <?php
 
-$name = 'Даниил';
+$name = 'Глеб';
 $age  = 20;
 ?>
 <!DOCTYPE html>
