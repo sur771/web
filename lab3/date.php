@@ -1,66 +1,68 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 
 $now = time();
-$birthday = strtotime('2006-04-28');
-$dateArray = getdate();
-$hour = $dateArray['hours'];
 
+$birthdayDay = 28;
+$birthdayMonth = 4;
+
+$year = (int)date('Y', $now);
+$birthday = mktime(0, 0, 0, $birthdayMonth, $birthdayDay, $year);
+
+if ($birthday <= $now) {
+    $birthday = mktime(0, 0, 0, $birthdayMonth, $birthdayDay, $year + 1);
+}
+
+$hour = getdate($now)['hours'];
 ?>
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-	<meta charset="UTF-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Использование функций даты и времени</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Использование функций даты и времени</title>
 </head>
 <body>
-	<h1>Использование функций даты и времени</h1>
-	<?php
-	if ($hour >= 0 && $hour < 6) {
-		$welcome = 'Доброй ночи';
-	} elseif ($hour >= 6 && $hour < 12) {
-		$welcome = 'Доброе утро';
-	} elseif ($hour >= 12 && $hour < 18) {
-		$welcome = 'Добрый день';
-	} elseif ($hour >= 18 && $hour < 23) {
-		$welcome = 'Добрый вечер';
-	} else {
-		$welcome = 'Доброй ночи';
-	}
+    <h1>Использование функций даты и времени</h1>
 
-	echo $welcome . '<br>';
+    <?php
+    if ($hour >= 0 && $hour < 6) {
+        $welcome = 'Доброй ночи';
+    } elseif ($hour >= 6 && $hour < 12) {
+        $welcome = 'Доброе утро';
+    } elseif ($hour >= 12 && $hour < 18) {
+        $welcome = 'Добрый день';
+    } elseif ($hour >= 18 && $hour <= 23) {
+        $welcome = 'Добрый вечер';
+    } else {
+        $welcome = 'Доброй ночи';
+    }
 
-	setlocale(LC_TIME, 'ru_RU.UTF-8');
+    echo $welcome . '<br>';
 
-	$fmt = datefmt_create(
-		'ru_RU',
-		IntlDateFormatter::FULL,
-		IntlDateFormatter::FULL,
-		'Europe/Moscow',
-		IntlDateFormatter::GREGORIAN,
-		"d MMMM y 'года, 'eeee HH:mm:ss"
-	);
-	echo "Сегодня " . datefmt_format($fmt, $now) . '<br>';
+    setlocale(LC_ALL, 'ru_RU.UTF-8', 'Russian_Russia.1251');
 
-	$currentDateString = date('Y-m-d', $now);
-	$birthdayThisYearString = date('Y') . date('-m-d', $birthday);
+    $formatter = datefmt_create(
+        'ru_RU',
+        IntlDateFormatter::NONE,
+        IntlDateFormatter::NONE,
+        date_default_timezone_get(),
+        IntlDateFormatter::GREGORIAN,
+        "'Сегодня' d MMMM yyyy 'года,' EEEE HH:mm:ss"
+    );
 
-	if (strtotime($birthdayThisYearString) < strtotime($currentDateString)) {
-		$nextBirthday = strtotime((date('Y') + 1) . date('-m-d', $birthday));
-	} else {
-		$nextBirthday = strtotime($birthdayThisYearString);
-	}
+    echo datefmt_format($formatter, $now) . '<br>';
 
-	$diff = $nextBirthday - $now;
-	
-	$days = floor($diff / 86400);
-	$hours = floor(($diff % 86400) / 3600);
-	$minutes = floor(($diff % 3600) / 60);
-	$seconds = $diff % 60;
+    $timeLeft = $birthday - $now;
 
-	echo "До моего дня рождения осталось <br>";
-	echo "{$days} дней, {$hours} часов, {$minutes} минут, {$seconds} секунд";
-	?>
+    $days = intdiv($timeLeft, 86400);
+    $hours = intdiv($timeLeft % 86400, 3600);
+    $minutes = intdiv($timeLeft % 3600, 60);
+    $seconds = $timeLeft % 60;
+
+    echo 'До моего дня рождения осталось:<br>';
+    echo "$days дней, $hours часов, $minutes минут, $seconds секунд";
+    ?>
 </body>
 </html>
