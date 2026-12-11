@@ -1,5 +1,5 @@
 <?php
-define('SITE_NAME', 'http://lavalunie.xsph.ru/');
+define('SITE_NAME', 'http://f1339099.xsph.ru/');
 ?>
 <!DOCTYPE html>
 <html lang="ru">
