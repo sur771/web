@@ -174,14 +174,15 @@
                 <a href="lab3/constants.php" class="btn"><span class="btn-number">1</span>constants</a>
                 <a href="lab3/date.php" class="btn"><span class="btn-number">2</span>date</a>
                 <a href="lab3/functions.php" class="btn"><span class="btn-number">3</span>functions</a>
-                <a href="lab3/string.php" class="btn"><span class="btn-number">4</span>string</a>                
+                <a href="lab3/string.php" class="btn"><span class="btn-number">4</span>string</a>  
+                <a href="lab3/site/index.php" class="btn"><span class="btn-number">4Макет сайта</a>              
             </div>
         </div>
         <div class="lab-section">
             <h2>Лаба № 4</h2>
             <div class="links">
-                <a href="lab4/calculator.php" class="btn"><span class="btn-number">1</span>calculator</a>
-                <a href="lab4/index.php?id=contact" class="btn"><span class="btn-number">4</span>Обратная связь</a>
+                <a href="lab4/site/index.php" class="btn"><span class="btn-number">1</span>Сайт с обработкой GET и POST</a>
+                <a href="lab4/site/index.php?id=calc" class="btn"><span class="btn-number">2</span>Онлайн-калькулятор</a>
                 
             </div>
         </div>
@@ -191,7 +192,7 @@
                 <a href="lab5/file.php" class="btn"><span class="btn-number">1</span>Гостевая книга</a>
                 <a href="lab5/upload.php" class="btn"><span class="btn-number">2</span>Загрузка файлов</a>
                 <a href="lab5/upload/" class="btn"><span class="btn-number">3</span>Галерея</a>
-                <a href="lab4/index.php?id=contact" class="btn"><span class="btn-number">4</span>Обратная связь</a>
+                <a href="lab5/site/index.php" class="btn"><span class="btn-number">4Сайт с формой обратной связи</a>
                 
             </div>
         </div>
