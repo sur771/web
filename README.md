@@ -1,1 +1,1 @@
-http://f1339099.xsph.ru./
+http://f1339099.xsph.ru
