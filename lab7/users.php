@@ -32,6 +32,6 @@ $user1->showInfo();
 $user2->showInfo();
 $user3->showInfo();
 
-$user = new SuperUser('Никита', 'admin', '123456', 'Администратор');
+$user = new SuperUser('Глебас', 'admin', '123456', 'Администратор');
 
 $user->showInfo();
