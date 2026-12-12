@@ -2,7 +2,6 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Калькулятор</title>
   <link rel="stylesheet" href="style.css">
@@ -19,7 +18,7 @@
     <h1>Калькулятор школьника</h1>
     <!-- Заголовок -->
     <!-- Область основного контента -->
-    <form action=''>
+    <form>
       <label>Число 1:</label>
       <br>
       <input name='num1' type='text'>

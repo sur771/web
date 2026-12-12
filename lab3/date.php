@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 $now = time();
 
-$birthdayDay = 28;
-$birthdayMonth = 4;
+$birthdayDay = 6;
+$birthdayMonth = 1;
 
 $year = (int)date('Y', $now);
 $birthday = mktime(0, 0, 0, $birthdayMonth, $birthdayDay, $year);

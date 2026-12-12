@@ -9,7 +9,7 @@ declare(strict_types=1);
  * @param string $color Цвет заголовочных ячеек
  * @return int Количество вызовов функции
  */
-function drawTable(int $cols = 10, int $rows = 10, string $color = 'yellow'): int
+function getTable(int $cols = 10, int $rows = 10, string $color = 'yellow'): int
 {
     static $count = 0;
     $count++;
