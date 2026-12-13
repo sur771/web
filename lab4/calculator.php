@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 $result = null;
 $error = null;
+$expression = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $num1 = filter_input(INPUT_POST, 'num1', FILTER_VALIDATE_FLOAT);
@@ -32,20 +33,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 break;
         }
+
+        if ($error === null) {
+            $expression = "$num1 $operator $num2 = $result";
+        }
     }
 }
 
 if ($error !== null) {
     echo '<p>' . htmlspecialchars($error) . '</p>';
-} elseif ($result !== null) {
-    echo '<p>Результат: ' . htmlspecialchars((string) $result) . '</p>';
+} elseif ($expression !== '') {
+    echo '<p>Результат: ' . htmlspecialchars($expression) . '</p>';
+} else {
+    echo '<p>Результат: 0</p>';
 }
 ?>
 
 <form action="<?= htmlspecialchars($_SERVER['REQUEST_URI']) ?>" method="post">
 
     <p><label for="num1">Число 1</label><br>
-    <input type="text" name="num1" id="num1" required></p>
+    <input type="number" step="any" name="num1" id="num1" required></p>
 
     <p><label for="operator">Оператор</label><br>
     <select name="operator" id="operator">
@@ -56,7 +63,7 @@ if ($error !== null) {
     </select></p>
 
     <p><label for="num2">Число 2</label><br>
-    <input type="text" name="num2" id="num2" required></p>
+    <input type="number" step="any" name="num2" id="num2" required></p>
 
     <button type="submit">Считать!</button>
 
